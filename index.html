@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Premium To-Do List</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body class="bg-black min-h-screen font-sans">
+        <!-- Animated Background -->
+        <div class="fixed inset-0 overflow-hidden pointer-events-none">
+            <div
+                class="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-purple-500/20 to-transparent rounded-full blur-3xl animate-pulse"></div>
+            <div
+                class="absolute top-1/2 -left-40 w-96 h-96 bg-gradient-to-br from-blue-500/10 to-transparent rounded-full blur-3xl"></div>
+            <div
+                class="absolute -bottom-40 right-1/4 w-80 h-80 bg-gradient-to-br from-emerald-500/15 to-transparent rounded-full blur-3xl animate-pulse"
+                style="animation-delay: 2s;"></div>
+        </div>
+
+        <!-- Grid Pattern Overlay -->
+        <div class="fixed inset-0 opacity-[0.03] pointer-events-none"
+            style="background-image: linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px); background-size: 50px 50px;"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 py-8">
+            <!-- Header -->
+            <header class="text-center mb-12">
+                <!-- <div -->
+                    <!-- class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500/10 to-blue-500/10 border border-purple-500/20 rounded-full mb-6"> -->
+                    <!-- <span -->
+                        <!-- class="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></span> -->
+                    <!-- <span -->
+                        <!-- class="text-xs font-medium text-purple-400 tracking-wider"></span> -->
+                <!-- </div> -->
+                <h1
+                    class="text-5xl md:text-6xl font-extrabold bg-gradient-to-r from-white via-purple-200 to-blue-200 bg-clip-text text-transparent mb-4">
+                    Task Manager
+                </h1>
+                <p class="text-gray-400 text-lg max-w-xl mx-auto">
+                    Do less. Achieve more.
+                </p>
+            </header>
+
+            <!-- Stats Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div
+                    class="bg-gray-900/50 backdrop-blur-xl border border-gray-800/50 rounded-2xl p-4 text-center hover:border-purple-500/30 transition-all duration-300 group">
+                    <div
+                        class="text-3xl font-bold text-white mb-1 group-hover:text-purple-400 transition-colors"
+                        id="totalTasks">0</div>
+                    <div
+                        class="text-xs text-gray-500 uppercase tracking-wider">Total
+                        Tasks</div>
+                </div>
+                <div
+                    class="bg-gray-900/50 backdrop-blur-xl border border-gray-800/50 rounded-2xl p-4 text-center hover:border-blue-500/30 transition-all duration-300 group">
+                    <div
+                        class="text-3xl font-bold text-white mb-1 group-hover:text-blue-400 transition-colors"
+                        id="activeTasks">0</div>
+                    <div
+                        class="text-xs text-gray-500 uppercase tracking-wider">Active</div>
+                </div>
+                <div
+                    class="bg-gray-900/50 backdrop-blur-xl border border-gray-800/50 rounded-2xl p-4 text-center hover:border-emerald-500/30 transition-all duration-300 group">
+                    <div
+                        class="text-3xl font-bold text-white mb-1 group-hover:text-emerald-400 transition-colors"
+                        id="completedTasks">0</div>
+                    <div
+                        class="text-xs text-gray-500 uppercase tracking-wider">Completed</div>
+                </div>
+                <div
+                    class="bg-gray-900/50 backdrop-blur-xl border border-gray-800/50 rounded-2xl p-4 text-center hover:border-orange-500/30 transition-all duration-300 group">
+                    <div
+                        class="text-3xl font-bold text-white mb-1 group-hover:text-orange-400 transition-colors"
+                        id="productivity">0%</div>
+                    <div
+                        class="text-xs text-gray-500 uppercase tracking-wider">Productivity</div>
+                </div>
+            </div>
+
+            <!-- Input Section -->
+            <div
+                class="bg-gray-900/50 backdrop-blur-xl border border-gray-800/50 rounded-3xl p-6 mb-8">
+                <form id="todoForm" class="flex flex-col gap-4">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-1 relative">
+                            <i data-lucide="plus-circle"
+                                class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                            <input
+                                type="text"
+                                id="todoInput"
+                                placeholder="What needs to be done?"
+                                class="w-full bg-gray-800/50 border border-gray-700/50 rounded-2xl pl-12 pr-4 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/20 transition-all duration-300">
+                        </div>
+                        <div class="flex gap-2">
+                            <select id="prioritySelect"
+                                class="bg-gray-800/50 border border-gray-700/50 rounded-2xl px-4 py-4 text-white focus:outline-none focus:border-purple-500/50 transition-all duration-300 cursor-pointer">
+                                <option value="low" class="bg-gray-800">🟢
+                                    Low</option>
+                                <option value="medium" class="bg-gray-800"
+                                    selected>🟡 Medium</option>
+                                <option value="high" class="bg-gray-800">🔴
+                                    High</option>
+                            </select>
+                            <select id="categorySelect"
+                                class="bg-gray-800/50 border border-gray-700/50 rounded-2xl px-4 py-4 text-white focus:outline-none focus:border-purple-500/50 transition-all duration-300 cursor-pointer">
+                                <option value="personal" class="bg-gray-800">👤
+                                    Personal</option>
+                                <option value="work" class="bg-gray-800"
+                                    selected>💼 Work</option>
+                                <option value="development"
+                                    class="bg-gray-800">💻 Development</option>
+                                <option value="learning" class="bg-gray-800">📚
+                                    Learning</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div
+                        class="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="calendar"
+                                class="w-4 h-4 text-gray-500"></i>
+                            <input type="date" id="dueDate"
+                                class="bg-transparent text-gray-400 text-sm focus:outline-none cursor-pointer">
+                        </div>
+                        <button
+                            type="submit"
+                            class="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-semibold py-3 px-8 rounded-2xl transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg hover:shadow-purple-500/25 flex items-center gap-2">
+                            <i data-lucide="plus" class="w-5 h-5"></i>
+                            Add Task
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap gap-2 mb-6">
+                <button
+                    class="filter-btn active px-4 py-2 bg-purple-600/20 border border-purple-500/30 text-purple-400 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-purple-600/30"
+                    data-filter="all">
+                    All Tasks
+                </button>
+                <button
+                    class="filter-btn px-4 py-2 bg-gray-800/50 border border-gray-700/50 text-gray-400 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-gray-700/50 hover:text-white"
+                    data-filter="active">
+                    Active
+                </button>
+                <button
+                    class="filter-btn px-4 py-2 bg-gray-800/50 border border-gray-700/50 text-gray-400 rounded-xl text-sm font-medium transition-all duration-300 hover:bg-gray-700/50 hover:text-white"
+                    data-filter="completed">
+                    Completed
+                </button>
+                <div class="ml-auto flex items-center gap-2">
+                    <i data-lucide="search" class="w-4 h-4 text-gray-500"></i>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search tasks..."
+                        class="bg-gray-800/50 border border-gray-700/50 rounded-xl px-4 py-2 text-white text-sm placeholder-gray-500 focus:outline-none focus:border-purple-500/50 transition-all duration-300 w-48">
+                </div>
+            </div>
+
+            <!-- Todo List -->
+            <div id="todoList" class="space-y-3">
+                <!-- Tasks will be dynamically inserted here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden text-center py-16">
+                <div
+                    class="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-gray-800 to-gray-900 rounded-full flex items-center justify-center">
+                    <i data-lucide="check-circle-2"
+                        class="w-12 h-12 text-gray-600"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-2">No tasks
+                    yet</h3>
+                <p class="text-gray-500">Add your first task to get started</p>
+            </div>
+
+            <!-- Clear Completed Button -->
+            <div id="clearCompleted" class="hidden mt-6 text-center">
+                <button
+                    class="text-sm text-gray-500 hover:text-red-400 transition-colors flex items-center justify-center gap-2 mx-auto"
+                    onclick="clearCompleted()">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    Clear Completed Tasks
+                </button>
+            </div>
+        </div>
+
+        <!-- Task Detail Modal -->
+        <div id="taskModal"
+            class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+            <div
+                class="bg-gray-900 border border-gray-800 rounded-3xl p-8 max-w-md w-full transform transition-all duration-300 scale-95 opacity-0"
+                id="modalContent">
+                <div class="flex items-start justify-between mb-6">
+                    <h3 class="text-xl font-semibold text-white"
+                        id="modalTitle">Task Details</h3>
+                    <button onclick="closeModal()"
+                        class="text-gray-400 hover:text-white transition-colors">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                <div class="space-y-4" id="modalBody">
+                    <!-- Task details will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast"
+            class="fixed bottom-6 right-6 bg-gray-900 border border-gray-800 rounded-2xl px-6 py-4 transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
+            <i data-lucide="check-circle-2"
+                class="w-5 h-5 text-emerald-400"></i>
+            <span class="text-white font-medium" id="toastMessage">Task added
+                successfully!</span>
+        </div>
+
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
